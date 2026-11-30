@@ -10,7 +10,7 @@ write proxy. See [ADR 0005](docs/adr/0005-stateless-write-proxy.md),
 
 Reads, writes, incremental changes, and sign-in confirmation passed a supervised live LAB run on
 2026-11-06; see [Google readiness](docs/google-readiness.md) for remaining gaps. Staging and
-production Workers are deployed. Google approved the production project in November 2026, and the
+production Workers are deployed. Google approved the production project on 2026-11-12, and the
 production TaskNotes build reads `calendar.tasknotes.dev`.
 
 ## Local verification
