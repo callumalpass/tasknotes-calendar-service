@@ -60,15 +60,17 @@ Settled by verification and production use:
   disclosures.
 - Production refresh tokens outlast Testing's seven-day expiry: accounts created before 2026-11-16
   were still active on 2026-11-30, and 1 of 540 connections needed reconnecting.
+- Google's usage tiers leave production's limits unchanged. Google moved Calendar to Standard and
+  Scaled usage tiers on 2026-11-24 and throttles projects at Standard limits from 2027-04-01.
+  Standard for the Calendar REST API is 10,000 requests a minute per project and 600 a minute per
+  user, with no daily cap or charge, the same as the production project's quota. In the week to
+  2026-11-30 the busiest minute had 77 requests, and `Events.List` made 96% of calls. Scaled is
+  needed only to raise those limits.
 
 Still open:
 
 - Workspace `hd` callbacks and Workspace admin restrictions, which no live run has exercised.
 - Provider revocation semantics when a person removes TaskNotes from their Google account.
-- Quota tier. Google moved Calendar to Standard and Scaled usage tiers on 2026-11-24, enforces them
-  from 2027-02-01, and puts projects that take no action on Standard limits from 2027-04-01.
-  Production peaked near 23,000 requests a day on 2026-11-26, against a 10,000-a-minute project
-  quota; confirm in the Workspace API usage dashboard that it stays within Standard limits.
 
 ## Reading production usage
 
